@@ -75,7 +75,7 @@ Kafka最早的解决方案是通过ZooKeeper的watcher实现的。
 
 在第一阶段，消费者向Kafka集群某节点发送请求，查找消费组的GroupCoordinator。接着第二阶段是消费者向GroupCoordinator发送请求加入消费组，其中leader消费者根据分区分配策略实施分区。第三阶段将结果同步给消费组的其他各个消费者。最后到达第四阶段，消费组的各个消费者正常工作，并向GroupCoordinator发送心跳。
 
-### 第一阶段（FIND_COORDINATOR）
+### 3.1.1 第一阶段（FIND_COORDINATOR）
 
 再均衡操作的第一阶段是查找GroupCoordinator，这时来了一个新加入的消费者，它会向Kafka集群中的任意一个broker发送GroupCoordinatorRequest请求。而收到请求的broker会根据需要加入的消费组的groupId，返回该消费组对应的GroupCoordinator的具体信息，包括node_id、host和port。
 
@@ -179,7 +179,7 @@ public void onSuccess(ClientResponse resp, RequestFuture<Void> future) {
 }
 ```
 
-### 第二阶段（JOIN_GROUP）
+### 3.1.2 第二阶段（JOIN_GROUP）
 
 通过第一阶段找到消费组所对应的GroupCoordinator后，消费者向指定的GroupCoordinator发送JoinGroupRequest请求，阻塞等待Kafka服务端的响应，GroupCoordinator处理返回响应后，消费者对该响应进行处理。
 
@@ -418,7 +418,7 @@ private RequestFuture<ByteBuffer> onJoinFollower() {
 }
 ```
 
-### 第三阶段（SYNC_GROUP）
+### 3.1.3 第三阶段（SYNC_GROUP）
 
 在第二阶段，leader消费者根据分区分配策略对分区进行了分配。而第三阶段则是由各个消费者向GroupCoordinator发送SyncGroupRequest请求，其中leader消费者发送的请求带有分区分配的方案。GroupCoordinator充当中间人的角色，负责转发同步分配方案。
 
@@ -507,7 +507,7 @@ protected void onJoinComplete(int generation,
 }
 ```
 
-### 第四阶段（HEARTBEAT）
+### 3.1.4 第四阶段（HEARTBEAT）
 
 进入这个阶段之后，消费组中的所有消费者就会处于正常工作状态。
 
@@ -537,7 +537,7 @@ GroupCoordinator为每个消费组维护了一个状态机，消费组的状态�
 | Stable             | 消费组处于正常状态，也是初始状态                             |
 | Dead               | 消费组已经没有消费者存在了                                   |
 
-### 四个状态的状态转换
+### 3.2.1 四个状态的状态转换
 
 - PreparingRebalance状态
 
@@ -561,7 +561,7 @@ GroupCoordinator为每个消费组维护了一个状态机，消费组的状态�
 - Dead状态
   消费组已经没有消费者了，对应的metadata也将被删除，只接受OffsetCommitRequest请求。
 
-### 源码分析
+### 3.2.2 源码分析
 
 Kafka服务端是由scala编写的，具体的处理函数入口在KafkaApis.handle()方法。其中定义了每种request请求对应的处理方法，如JoinGroupRequest请求对应KafkaApis.handleJoinGroupRequest()方法，SyncGroupRequest请求对应KafkaApis.handleSyncGroupRequest()方法，具体不再深入探讨。
 
@@ -573,7 +573,7 @@ Kafka服务端是由scala编写的，具体的处理函数入口在KafkaApis.han
 
 由消费者客户端参数partition.assignment.strategy设置消费者与订阅主题之间的分区分配策略，默认为RangeAssignor分配策略，也可配置多个分配策略并以逗号分隔。在再均衡的过程中，消费组的leader消费者会根据各个消费者所支持的分配策略，票选出一个最终的分配策略，并进行分区分配，各个消费者获得分配给自己的分区，就可以进行消费了。
 
-### RangeAssignor分配策略
+### 4.0.1 RangeAssignor分配策略
 
 按照消费者总数和分区总数整除运算获得跨度，将分区按跨度平均分配。将消费组内所有订阅该主题的消费者按名称字典序排序，每个消费者划分固定分区范围，不够平均分配时字典序靠前的消费者会多分配一个分区。
 
@@ -631,7 +631,7 @@ public Map<String, List<TopicPartition>> assign(Map<String, Integer> partitionsP
 }
 ```
 
-### RoundRobinAssignor分配策略
+### 4.0.2 RoundRobinAssignor分配策略
 
 将消费组的所有消费者及其订阅的所有主题的分区按字典序排序，通过轮询逐个将分区分配给消费者。
 
@@ -687,19 +687,19 @@ public Map<String, List<TopicPartition>> assign(Map<String, Integer> partitionsP
 }
 ```
 
-### StickyAssignor分配策略
+### 4.0.3 StickyAssignor分配策略
 
 黏性的分配策略，既要使分配尽可能均匀，也在重新分配时尽可能与上次分配保持相同，而不是每次重新排序分配。该分配策略更优异，代码实现也异常复杂。
 
 分区分配入口函数是CooperativeStickyAssignor的assign()方法。
 
-### 自定义分配策略
+### 4.0.4 自定义分配策略
 
 通过实现org.apache.kafka.clients.consumer.internals.PartitionAssignor接口来自定义分配策略。
 
 
 
-# 参考
+# 5. 参考
 
 - [《Apache Kafka源码剖析》](https://book.douban.com/subject/27038473/)
 - [《深入理解Kafka：核心设计与实践原理》](https://book.douban.com/subject/30437872/)

@@ -192,7 +192,7 @@ quorum控制器的引入极大降低了多分区情形下关闭与重启的耗�
 
 
 
-# 参考
+# 6. 参考
 
 - [《从Paxos到Zookeeper》](https://book.douban.com/subject/26292004/)
 - [《Kafka权威指南》](https://book.douban.com/subject/27665114/)

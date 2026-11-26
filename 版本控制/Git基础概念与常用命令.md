@@ -62,7 +62,7 @@ $ ssh-keygen -t rsa -C "email@example.com"
 
 ## 2.2 配置文件
 
-### .gitconfig
+### 2.2.1 .gitconfig
 
 ~/.gitconfig文件存在用户根目录，是git的配置文件。
 
@@ -82,13 +82,13 @@ $ git config --global user.email "email@example.com" # 设置邮箱
 $ git config --global alias.st status # 设置命令别名
 ```
 
-### .gitignore
+### 2.2.2 .gitignore
 
 该文件放在每个仓库的根目录，用来列出忽略的文件的模式，对于忽略的文件模式，新增的文件和产生的修改将不会被显示。
 
 当然也可以存在之前已提交的文件，现在被.gitignore的规则所忽略。
 
-### .git-credentials
+### 2.2.3 .git-credentials
 
 这个文件会记录用户名和密码，这样操作git的更新和提交的时候，就不需要每次输入用户名和密码了。
 
@@ -121,7 +121,7 @@ $ git <cmd> -h # 查看某个命令的用法
 
 ## 3.1 仓库
 
-### init
+### 3.1.1 init
 
 在当前文件夹创建仓库，并生成.git/管理版本库。
 
@@ -129,7 +129,7 @@ $ git <cmd> -h # 查看某个命令的用法
 $ git init
 ```
 
-### clone
+### 3.1.2 clone
 
 从远端克隆仓库到本地。
 
@@ -138,7 +138,7 @@ $ git clone <url> # 克隆仓库
 $ git clone -b <branch> <url> # 克隆某个分支
 ```
 
-### remote
+### 3.1.3 remote
 
 ```bash
 $ git remote # 远程库名称，一般为origin
@@ -149,7 +149,7 @@ $ git remote add <name> <url> # 添加新的远程仓库
 git remote add origin https://github.com/a/b.git
 ```
 
-### submodule
+### 3.1.4 submodule
 
 将其他仓库作为本仓库的子模块，并保持父项目和子项目的相互独立。
 
@@ -221,7 +221,7 @@ git add <submodule_path> # 将子模块对应的版本改动提交本仓库
 
 ## 3.2 拉取上传
 
-### pull
+### 3.2.1 pull
 
 拉取远程仓库代码更新，合并到本地。
 
@@ -230,7 +230,7 @@ $ git pull
 $ git pull --rebase # 变基后再合并
 ```
 
-### fetch
+### 3.2.2 fetch
 
 拉取远程仓库代码更新到对应的远程分支，但不合并到本地分支。
 
@@ -239,7 +239,7 @@ $ git fetch
 $ git fetch <remote> # 从远程库抓取
 ```
 
-### push
+### 3.2.3 push
 
 将本地提交推送至远程库。
 
@@ -257,7 +257,7 @@ git push -u origin master
 
 ## 3.3 分支
 
-### branch
+### 3.3.1 branch
 
 该命令用于显示分支、新建或删除分支。
 
@@ -272,7 +272,7 @@ $ git branch -D <branch> # 强制删除分支，即使有未合并的提交
 $ git branch -u <remote>/<branch> # 设置当前分支对应的远程分支
 ```
 
-### merge
+### 3.3.2 merge
 
 将指定分支合并到本分支。
 
@@ -280,7 +280,7 @@ $ git branch -u <remote>/<branch> # 设置当前分支对应的远程分支
 $ git merge <branch> 
 ```
 
-### merge-base
+### 3.3.3 merge-base
 
 查询两个分支共同祖先的 commit id。
 
@@ -288,7 +288,7 @@ $ git merge <branch>
 git merge-base <branch1> <branch2>
 ```
 
-### rebase
+### 3.3.4 rebase
 
 将当前分支对于基于的分支变基。
 
@@ -321,7 +321,7 @@ $ git rebase -i <commit> # 从指定提交到HEAD的所有提交
 
 然后会打开一个临时文本进行编辑，将第二个到最后的 pick 改为 squash，然后保存退出。就可以将多个本地提交合并了。
 
-### cherry-pick
+### 3.3.5 cherry-pick
 
 把某个指定提交合并到当前分支。
 
@@ -334,7 +334,7 @@ $ git cherry-pick <commit1>^..<commit2> # 把从提交1到提交2合并到当前
 # -n 不自动提交，选择多个提交时会将修改合并
 ```
 
-### cherry
+### 3.3.6 cherry
 
 显示本地尚未推送的提交。
 
@@ -350,7 +350,7 @@ $ git cherry <commit1> <commit2> # 从提交1到提交2增加的提交
 
 ## 3.4 状态
 
-### status
+### 3.4.1 status
 
 显示仓库状态：所处分支、和远程库的分支差距、有哪些已修改和暂存的文件。
 
@@ -359,7 +359,7 @@ $ git status # 显示仓库状态
 $ git status -s # 简洁状态
 ```
 
-### log
+### 3.4.2 log
 
 查看提交记录。
 
@@ -378,7 +378,7 @@ $ git log --oneline --decorate --graph -<n> # 查看最新分叉历史
 # -p 显示差异
 ```
 
-### reflog
+### 3.4.3 reflog
 
 查看版本记录。
 
@@ -390,7 +390,7 @@ $ git reflog <branch> # 查看分支的版本记录
 # --no-abbrev 显示完整commit id
 ```
 
-### diff
+### 3.4.4 diff
 
 查看已修改文件的修改。
 
@@ -404,7 +404,7 @@ $ git diff <commit1> <commit2> # 比较两个提交
 # --word-diff 旧的和新的比较显示在一行
 ```
 
-### difftool
+### 3.4.5 difftool
 
 使用外部工具查看修改。
 
@@ -417,7 +417,7 @@ $ git difftool <file> # 查看文件的修改
 
 ## 3.5 编辑与提交
 
-### add
+### 3.5.1 add
 
 将已修改文件移动到暂存区。
 
@@ -426,7 +426,7 @@ $ git add . # 添加所有文件到暂存区
 $ git add <file> # 添加文件到暂存区
 ```
 
-### rm
+### 3.5.2 rm
 
 删除文件。
 
@@ -438,7 +438,7 @@ $ git rm <file> # 删除文件和在仓库中的索引，放到暂存区等待�
 # -r 删除文件夹
 ```
 
-### mv
+### 3.5.3 mv
 
 重命名文件。
 
@@ -446,7 +446,7 @@ $ git rm <file> # 删除文件和在仓库中的索引，放到暂存区等待�
 $ git mv <file1> <file2> # 重命名文件
 ```
 
-### commit
+### 3.5.4 commit
 
 将暂存区的文件提交，提交务必带有提交信息。
 
@@ -458,7 +458,7 @@ $ git commit -m "..." # 提交暂存区的修改
 # --amend 本次提交并入上一次提交
 ```
 
-### checkout
+### 3.5.5 checkout
 
 切换分支，或是将工作区的修改撤销。
 
@@ -470,7 +470,7 @@ $ git checkout -- <file> # 撤销工作区文件修改
 $ git checkout -- . # 撤销工作区所有文件修改
 ```
 
-### reset
+### 3.5.6 reset
 
 将版本回退至某一提交，或是将暂存区的文件放回工作区。
 
@@ -488,7 +488,7 @@ $ git reset --soft HEAD^ # 撤销最后一次 commit 并保留修改至工作区
 $ git reset --hard HEAD~2 # 撤销最后两个 commit
 ```
 
-### clean
+### 3.5.7 clean
 
 删除未追踪文件。
 
@@ -498,7 +498,7 @@ $ git clean -fd <file> # 删除未追踪文件和目录
 $ git clean -xfd <file> # 删除未追踪文件和目录和.gitignore的文件
 ```
 
-### stash
+### 3.5.8 stash
 
 工作现场的保存和恢复。
 
@@ -517,7 +517,7 @@ $ git stash drop stash@{0} # 删除某个工作现场
 $ git stash clear # 清空工作现场
 ```
 
-### blame
+### 3.5.9 blame
 
 显示文件的每一行所对应的最新提交。
 
@@ -531,7 +531,7 @@ $ git blame -L 1,10 <file> # 显示文件指定范围的最新提交
 
 ## 3.6 标签
 
-### tag
+### 3.6.1 tag
 
 标签。
 
@@ -541,7 +541,7 @@ $ git tag <tag> # 创建标签
 $ git tag -d <tag> # 删除标签
 ```
 
-### show
+### 3.6.2 show
 
 显示各种类型对象的信息。
 
@@ -552,7 +552,7 @@ $ git show <tag> # 查看某个标签的信息
 
 ## 3.7 管理
 
-### gc
+### 3.7.1 gc
 
 删除 Git 仓库中一些不需要的仓库管理文件。
 
@@ -572,7 +572,7 @@ $ git gc
 
 
 
-# 参考
+# 5. 参考
 
 - [Git - Reference](https://git-scm.com/docs)
 - [《Pro Git》中文版](https://git-scm.com/book/zh/v2)

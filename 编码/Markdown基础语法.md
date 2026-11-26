@@ -10,7 +10,7 @@ Markdown文件后缀为.md或.markdown，常用于Github的readme文件和文档
 
 纯文本直接输入，用\转义特殊字符。
 
-### 一至六级标题
+## 2.1 一至六级标题
 
 ```
 # 一级标题
@@ -26,7 +26,7 @@ Markdown文件后缀为.md或.markdown，常用于Github的readme文件和文档
 
 ![markdown_grammar_title](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_title.png)
 
-### 目录
+## 2.2 目录
 
 根据Markdown文件中的标题结构产生层级目录
 
@@ -38,7 +38,7 @@ Markdown文件后缀为.md或.markdown，常用于Github的readme文件和文档
 
 ![markdown_grammar_toc](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_toc.png)
 
-### 段落
+## 2.3 段落
 
 ```
 行末用两个以上空格表示换行
@@ -51,7 +51,7 @@ line1
 line2
 ```
 
-### 分隔线
+## 2.4 分隔线
 
 ```
 ***
@@ -63,7 +63,7 @@ ___
 
 ![markdown_grammar_line](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_line.png)
 
-### 文本格式
+## 2.5 文本格式
 
 ```
 斜体
@@ -89,7 +89,7 @@ ___text___
 
 ![markdown_grammar_font_style](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_font_style.png)
 
-### 注释
+## 2.6 注释
 
 ```
 text可以为任何文本，同一行后面的文本为注释
@@ -100,7 +100,7 @@ text可以为任何文本，同一行后面的文本为注释
 commenttext
 ```
 
-### 脚注
+## 2.7 脚注
 
 ```
 引用脚注，指向脚注名字时会显示文本
@@ -116,7 +116,7 @@ text [^1]
 
 # 3. 列表
 
-### 无序列表
+## 3.1 无序列表
 
 ```
 * text
@@ -124,7 +124,7 @@ text [^1]
 - text
 ```
 
-### 有序列表
+## 3.2 有序列表
 
 ```
 1. text
@@ -132,7 +132,7 @@ text [^1]
 3. text
 ```
 
-### 列表嵌套
+## 3.3 列表嵌套
 
 可以将无序列表和有序列表混用
 
@@ -149,7 +149,7 @@ text [^1]
 
 ![markdown_grammar_list](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_list.png)
 
-### 勾选框
+## 3.4 勾选框
 
 ```
 * [ ] text
@@ -162,7 +162,7 @@ text [^1]
 
 # 4. 代码
 
-### 引用
+## 4.1 引用
 
 ```
 > text
@@ -174,13 +174,13 @@ text [^1]
 
 ![markdown_grammar_quote](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_quote.png)
 
-### 代码
+## 4.2 代码
 
 ```
 `code`
 ```
 
-### 代码段
+## 4.3 代码段
 
 前面需要一个空行，每行开头要缩进一层
 
@@ -206,7 +206,7 @@ code
 
 # 5. 链接
 
-### 链接
+## 5.1 链接
 
 ```
 显示的文本和指向的链接
@@ -221,7 +221,7 @@ code
 
 ![markdown_grammar_link](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_link.png)
 
-### 图片
+## 5.2 图片
 
 ```
 图片地址可以是本机路径或网络地址
@@ -246,7 +246,7 @@ code
 
 ![markdown_grammar_table](https://article-1304941664.cos.ap-guangzhou.myqcloud.com/encode/markdown_grammar_table.png)
 
-### 表格对齐
+## 6.1 表格对齐
 
 在第二行加，控制对应列的属性
 

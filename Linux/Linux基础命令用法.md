@@ -2,7 +2,7 @@
 
 很多命令或程序都会通过执行的参数来展示参考文档，如命令加上 -h 或者 --help。
 
-## man
+## 1.1 man
 
 查看命令的参考文档
 
@@ -10,7 +10,7 @@
 man <cmd>
 ```
 
-## info
+## 1.2 info
 
 查看命令的参考文档
 
@@ -20,7 +20,7 @@ info <cmd>
 
 # 2. 命令
 
-## sh/bash
+## 2.1 sh/bash
 
 使用sh或bash执行脚本
 
@@ -33,7 +33,7 @@ sh a.sh
 bash a.sh
 ```
 
-## ssh
+## 2.2 ssh
 
 登录远程机器
 
@@ -51,7 +51,7 @@ ssh <user>@<ip>:<path>
 ssh <user>@<ip> <cmd>
 ```
 
-## sshpass
+## 2.3 sshpass
 
 执行命令时，明文指定密码。如登录远程服务器，远程执行命令或脚本，文件跨机器复制。
 
@@ -70,7 +70,7 @@ sshpass -p '123456' ssh root@192.168.1.2 "touch a.txt"
 sshpass -p '123456' scp a.txt root@192.168.1.2:/data/
 ```
 
-## ssh-keygen
+## 2.4 ssh-keygen
 
 创建ssh key
 
@@ -89,7 +89,7 @@ ssh-keygen -t rsa
 ssh-copy-id <user>@<ip>
 ```
 
-## exit
+## 2.5 exit
 
 退出当前shell
 
@@ -97,7 +97,7 @@ ssh-copy-id <user>@<ip>
 exit
 ```
 
-## type
+## 2.6 type
 
 查看命令是程序还是alias还是shell关键字
 
@@ -107,7 +107,7 @@ exit
 type <cmd>
 ```
 
-## whatis
+## 2.7 whatis
 
 命令介绍
 
@@ -115,7 +115,7 @@ type <cmd>
 whatis <cmd>
 ```
 
-## whereis
+## 2.8 whereis
 
 显示命令、用户手册、源代码的位置
 
@@ -127,7 +127,7 @@ whatis <cmd>
 whereis <cmd>
 ```
 
-## which
+## 2.9 which
 
 查找命令的位置
 
@@ -135,7 +135,7 @@ whereis <cmd>
 which <cmd>
 ```
 
-## alias
+## 2.10 alias
 
 命令别名
 
@@ -147,7 +147,7 @@ alias l='ls -l'
 alias l
 ```
 
-## unalias
+## 2.11 unalias
 
 取消命令别名
 
@@ -155,7 +155,7 @@ alias l
 unalias <name>
 ```
 
-## declare
+## 2.12 declare
 
 声明变量
 
@@ -171,7 +171,7 @@ unalias <name>
 declare <var>=<value>
 ```
 
-## export
+## 2.13 export
 
 声明环境变量，在子进程也可访问，但子进程中对该变量的修改不会影响父进程。
 
@@ -186,7 +186,7 @@ export -p
 export -n <var>
 ```
 
-## nohup
+## 2.14 nohup
 
 后台运行命令，忽略挂起信号
 
@@ -199,7 +199,7 @@ nohup <cmd> &
 nohup <cmd> & >> a.log 2>&1
 ```
 
-## xargs
+## 2.15 xargs
 
 将标准输入分隔，依次作为后面命令的参数执行。通常接在管道后面，将其标准输出作为标准输入。
 
@@ -218,7 +218,7 @@ ls | xargs file
 find . -name '*.cpp' | xargs grep 'stdlib.h'
 ```
 
-## watch
+## 2.16 watch
 
 定期执行命令并输出结果
 
@@ -232,7 +232,7 @@ find . -name '*.cpp' | xargs grep 'stdlib.h'
 watch <cmd>
 ```
 
-## history
+## 2.17 history
 
 查看历史命令
 
@@ -247,7 +247,7 @@ history n
 
 # 3. 系统
 
-## env
+## 3.1 env
 
 查看环境变量
 
@@ -255,7 +255,7 @@ history n
 env
 ```
 
-## set
+## 3.2 set
 
 设置或取消 shell 环境和脚本的执行参数。
 
@@ -290,7 +290,7 @@ set arg1 arg2 arg3 # 设置为参数 $1,$2,$3
 
 
 
-## uname
+## 3.3 uname
 
 操作系统名
 
@@ -300,7 +300,7 @@ set arg1 arg2 arg3 # 设置为参数 $1,$2,$3
 uname
 ```
 
-## lsb_release
+## 3.4 lsb_release
 
 LSB版本信息
 
@@ -316,7 +316,7 @@ lsb_release
 cat /etc/os-release
 ```
 
-## hostname
+## 3.5 hostname
 
 机器名
 
@@ -324,7 +324,7 @@ cat /etc/os-release
 hostname
 ```
 
-## shutdown
+## 3.6 shutdown
 
 关机，默认1分钟后
 
@@ -338,7 +338,7 @@ hostname
 shutdown
 ```
 
-## poweroff
+## 3.7 poweroff
 
 关机
 
@@ -346,7 +346,7 @@ shutdown
 poweroff
 ```
 
-## reboot
+## 3.8 reboot
 
 重启
 
@@ -354,7 +354,7 @@ poweroff
 reboot
 ```
 
-## passwd
+## 3.9 passwd
 
 修改密码
 
@@ -369,7 +369,7 @@ passwd <user>
 sudo passwd root
 ```
 
-## service
+## 3.10 service
 
 系统服务管理
 
@@ -390,7 +390,7 @@ service <serv> stop
 service <serv> restart
 ```
 
-## systemctl
+## 3.11 systemctl
 
 系统服务管理
 
@@ -438,6 +438,9 @@ journalctl
 # 查看服务日志
 journalctl -u <serv>
 
+# 时间精度精确到微秒（默认为秒）
+journalctl -o short-precise -u <serv>
+
 # 查看服务最后几行日志
 journalctl -u <serv> -n 10
 
@@ -451,7 +454,7 @@ journalctl -u <serv> -b
 journalctl -u <serv> -p err
 ```
 
-## ulimit
+## 3.12 ulimit
 
 查看各系统选项的限额
 
@@ -466,7 +469,7 @@ ulimit -<option> n
 ulimit -c unlimited
 ```
 
-## timedatectl
+## 3.13 timedatectl
 
 查看和设置时区
 
@@ -483,7 +486,7 @@ sudo timedatectl set-timezone Asia/Shanghai
 
 # 4. 工具
 
-## sleep
+## 4.1 sleep
 
 等待一段时间
 
@@ -492,7 +495,7 @@ sudo timedatectl set-timezone Asia/Shanghai
 sleep n
 ```
 
-## date
+## 4.2 date
 
 系统时间
 
@@ -531,7 +534,7 @@ date +'%Y-%m-%d %H:%M:%S'
 date +%s
 ```
 
-## time
+## 4.3 time
 
 计算命令执行的时间
 
@@ -545,7 +548,7 @@ date +%s
 time <命令>
 ```
 
-## cal
+## 4.4 cal
 
 日历
 
@@ -553,7 +556,7 @@ time <命令>
 cal
 ```
 
-## bc
+## 4.5 bc
 
 计算器
 
@@ -561,7 +564,7 @@ cal
 bc
 ```
 
-## dos2unix
+## 4.6 dos2unix
 
 去掉Windows的格式符
 
@@ -569,7 +572,7 @@ bc
 dos2unix <file>
 ```
 
-## md5sum
+## 4.7 md5sum
 
 计算文件md5
 
@@ -577,7 +580,7 @@ dos2unix <file>
 md5sum <file>
 ```
 
-## sha256sum
+## 4.8 sha256sum
 
 计算文件 sha256
 
@@ -587,7 +590,7 @@ sha256sum <file>
 
 # 5. 库文件
 
-## ldd
+## 5.1 ldd
 
 查看动态库依赖的库
 
@@ -595,7 +598,7 @@ sha256sum <file>
 ldd lib.so
 ```
 
-## readelf
+## 5.2 readelf
 
 显示elf文件的信息
 
@@ -628,7 +631,7 @@ readelf <exe>
 readelf -d exe | grep 'NEEDED'
 ```
 
-## strace
+## 5.3 strace
 
 跟踪系统调用
 
@@ -646,7 +649,7 @@ readelf -d exe | grep 'NEEDED'
 strace <exe>
 ```
 
-## nm
+## 5.4 nm
 
 显示目标文件中的符号表信息，可查看可执行文件、共享库、目标文件。
 
@@ -662,7 +665,7 @@ nm <file>
 
 # 6. 进程
 
-## top
+## 6.1 top
 
 进程面板
 
@@ -693,7 +696,7 @@ top
 # Mc 按内存排序且显示完整命令
 ```
 
-## uptime
+## 6.2 uptime
 
 显示系统运行时间和平均负载。
 
@@ -705,7 +708,7 @@ top
 uptime
 ```
 
-## ps
+## 6.3 ps
 
 进程列表
 
@@ -721,7 +724,7 @@ uptime
 ps -ef
 ```
 
-## pwdx
+## 6.4 pwdx
 
 查看指定进程的工作目录
 
@@ -729,7 +732,7 @@ ps -ef
 pwdx 12345
 ```
 
-## pstree
+## 6.5 pstree
 
 打印进程树
 
@@ -743,7 +746,7 @@ pstree
 pstree -p 1234
 ```
 
-## pgrep
+## 6.6 pgrep
 
 根据进程名称查找进程id
 
@@ -759,7 +762,7 @@ pstree -p 1234
 pgrep <process>
 ```
 
-## pidof
+## 6.7 pidof
 
 根据进程名称获取进程id
 
@@ -767,7 +770,7 @@ pgrep <process>
 pidof <process>
 ```
 
-## jobs
+## 6.8 jobs
 
 当前终端在后台运行的进程 jobid
 
@@ -777,7 +780,7 @@ pidof <process>
 jobs
 ```
 
-## fg
+## 6.9 fg
 
 将 jobs 显示的挂起进程转为前台运行
 
@@ -785,7 +788,7 @@ jobs
 fg <jobid>
 ```
 
-## bg
+## 6.10 bg
 
 将 jobs 显示的挂起进程转为后台运行
 
@@ -793,7 +796,7 @@ fg <jobid>
 bg <jobid>
 ```
 
-## free
+## 6.11 free
 
 内存占用，默认单位是 KB
 
@@ -811,7 +814,7 @@ bg <jobid>
 free
 ```
 
-## vmstat
+## 6.12 vmstat
 
 查看虚拟内存情况。
 
@@ -829,7 +832,7 @@ free
 vmstat
 ```
 
-## vmtouch
+## 6.13 vmtouch
 
 查看文件缓存状态，对文件或目录运行，查看它有多少数据页当前驻留在物理内存中。
 
@@ -845,7 +848,7 @@ vmstat
 vmtouch file
 ```
 
-## mpstat
+## 6.14 mpstat
 
 显示每个 CPU 的占用情况。
 
@@ -862,7 +865,7 @@ mpstat -P ALL 1
 mpstat -P ALL 1 10
 ```
 
-## pidstat
+## 6.15 pidstat
 
 显示每个进程的 CPU 使用情况。
 
@@ -888,7 +891,7 @@ pidstat 1
 pidstat 1 10
 ```
 
-## sar
+## 6.16 sar
 
 监控系统的 CPU、内存、磁盘。
 
@@ -922,7 +925,7 @@ sar 1
 sar 1 10
 ```
 
-## kill
+## 6.17 kill
 
 向进程发送信号，默认信号15(SIGTERM，自行停止)
 
@@ -938,7 +941,7 @@ kill -9 <pid>
 kill -l
 ```
 
-## killall
+## 6.18 killall
 
 根据进程名杀死进程
 
@@ -946,7 +949,7 @@ kill -l
 killall <process>
 ```
 
-## lsof
+## 6.19 lsof
 
 列出打开的文件
 
@@ -976,7 +979,7 @@ lsof -i
 lsof -i:<port>
 ```
 
-## fuser
+## 6.20 fuser
 
 查看文件或 socket 被哪些进程使用
 
@@ -992,7 +995,7 @@ fuser a.log
 
 # 7. 网络
 
-## netstat
+## 7.1 netstat
 
 查看网络连接
 
@@ -1019,7 +1022,7 @@ netstat -an
 netstat -tunap | grep LISTEN
 ```
 
-## ifconfig
+## 7.2 ifconfig
 
 查看网络接口
 
@@ -1027,7 +1030,7 @@ netstat -tunap | grep LISTEN
 ifconfig
 ```
 
-## ping
+## 7.3 ping
 
 发送IP数据包，测试网络连通
 
@@ -1036,7 +1039,7 @@ ping <ip>
 ping <hostname>
 ```
 
-## nmap
+## 7.4 nmap
 
 扫描网络中的所有主机
 
@@ -1059,7 +1062,7 @@ nmap 目标
 nmap -sn 192.168.0.0/24
 ```
 
-## traceroute
+## 7.5 traceroute
 
 跟踪数据到达主机所经路由
 
@@ -1068,7 +1071,7 @@ traceroute <ip>
 traceroute <hostname>
 ```
 
-## nc
+## 7.6 nc
 
 连接与监听TCP/UDP
 
@@ -1076,7 +1079,7 @@ traceroute <hostname>
 nc <ip> <port>
 ```
 
-## curl
+## 7.7 curl
 
 下载URL的内容，默认输出到命令行。
 
@@ -1114,7 +1117,7 @@ curl -X POST \
   https://example.com/upload
 ```
 
-## wget
+## 7.8 wget
 
 下载URL的内容，默认保存到本地文件。
 
@@ -1134,7 +1137,7 @@ wget <url>
 
 # 8. 磁盘
 
-## iotop
+## 8.1 iotop
 
 查看磁盘IO使用情况。
 
@@ -1156,7 +1159,7 @@ wget <url>
 iotop
 ```
 
-## iostat
+## 8.2 iostat
 
 查看磁盘操作活动情况。
 
@@ -1178,7 +1181,7 @@ iotop
 iostat
 ```
 
-## df
+## 8.3 df
 
 分区磁盘占用
 
@@ -1188,7 +1191,7 @@ iostat
 df -h
 ```
 
-## du
+## 8.4 du
 
 文件磁盘占用，默认单位为 KB。
 
@@ -1206,7 +1209,7 @@ df -h
 du -sh <dir>
 ```
 
-## mount
+## 8.5 mount
 
 挂载文件系统
 
@@ -1221,7 +1224,7 @@ mount <设备> <挂载目录>
 mount /dev/hdc /mnt/cdrom
 ```
 
-## umount
+## 8.6 umount
 
 取消挂载
 
@@ -1229,7 +1232,7 @@ mount /dev/hdc /mnt/cdrom
 umount <设备/挂载目录>
 ```
 
-## fdisk
+## 8.7 fdisk
 
 磁盘分区工具
 
@@ -1239,7 +1242,7 @@ umount <设备/挂载目录>
 fdisk <设备>
 ```
 
-## mkfs
+## 8.8 mkfs
 
 磁盘格式化
 
@@ -1249,7 +1252,7 @@ fdisk <设备>
 mkfs <设备>
 ```
 
-## fsck
+## 8.9 fsck
 
 磁盘检验
 
@@ -1263,7 +1266,7 @@ mkfs <设备>
 fsck <设备>
 ```
 
-## chmod
+## 8.10 chmod
 
 设置文件权限
 
@@ -1296,7 +1299,7 @@ chmod u+x a.sh
 ulimit -n 65536
 ```
 
-## chown
+## 8.11 chown
 
 修改文件或文件夹的所有者
 
@@ -1307,7 +1310,7 @@ chown <user> <file>
 chown <group>:<user> <file>
 ```
 
-## chgrp
+## 8.12 chgrp
 
 修改文件的组
 
@@ -1315,7 +1318,7 @@ chown <group>:<user> <file>
 chown <group> <file>
 ```
 
-## umask
+## 8.13 umask
 
 新文件权限的补码
 
@@ -1329,7 +1332,7 @@ umask
 umask 022
 ```
 
-## sync
+## 8.14 sync
 
 内存数据写回到磁盘
 
@@ -1337,7 +1340,7 @@ umask 022
 sync
 ```
 
-## dd
+## 8.15 dd
 
 按块复制和转换数据
 
@@ -1361,7 +1364,7 @@ dd if=/dev/zero of=bigfile bs=1M count=1024 status=progress
 
 # 9. 用户
 
-## who
+## 9.1 who
 
 显示有哪些正在登录计算机的用户
 
@@ -1369,7 +1372,7 @@ dd if=/dev/zero of=bigfile bs=1M count=1024 status=progress
 who
 ```
 
-## whoami
+## 9.2 whoami
 
 显示当前用户的名字
 
@@ -1377,7 +1380,7 @@ who
 whoami
 ```
 
-## id
+## 9.3 id
 
 显示用户id和所属群组id
 
@@ -1389,7 +1392,7 @@ id
 id -u
 ```
 
-## su
+## 9.4 su
 
 切换用户，需要root密码。
 
@@ -1414,7 +1417,7 @@ su - <user>
 su - <user> -c <cmd>
 ```
 
-## sudo
+## 9.5 sudo
 
 使用root权限执行命令，需要当前用户密码。
 
@@ -1431,7 +1434,7 @@ sudo su
 sudo -u <user> <cmd>
 ```
 
-## runuser
+## 9.6 runuser
 
 以其他用户身份运行命令，仅限 root 用户使用，且无需密码。
 
@@ -1449,7 +1452,7 @@ runuser -u nginx -- whoami
 runuser -l oracle -c 'ulimit -SHa'
 ```
 
-## useradd
+## 9.7 useradd
 
 创建用户
 
@@ -1457,7 +1460,7 @@ runuser -l oracle -c 'ulimit -SHa'
 useradd <user>
 ```
 
-## userdel
+## 9.8 userdel
 
 删除用户
 
@@ -1465,7 +1468,7 @@ useradd <user>
 userdel <user>
 ```
 
-## groupadd
+## 9.9 groupadd
 
 创建组
 
@@ -1473,7 +1476,7 @@ userdel <user>
 groupadd <group>
 ```
 
-## groupdel
+## 9.10 groupdel
 
 删除组
 
@@ -1481,7 +1484,7 @@ groupadd <group>
 groupdel <group>
 ```
 
-## usermod
+## 9.11 usermod
 
 修改用户账户
 
@@ -1498,7 +1501,7 @@ sudo usermod -aG group name
 
 # 10. 目录
 
-## ls
+## 10.1 ls
 
 显示目录内容
 
@@ -1532,7 +1535,7 @@ ls <file>
 ls -lrt
 ```
 
-## tree
+## 10.2 tree
 
 以树形结构显示目录内容，默认是当前目录，也可以指定目录。
 
@@ -1544,7 +1547,7 @@ tree
 tree <dir>
 ```
 
-## cd
+## 10.3 cd
 
 进入目录
 
@@ -1559,7 +1562,7 @@ cd <dir>
 cd -
 ```
 
-## pwd
+## 10.4 pwd
 
 显示当前目录绝对路径
 
@@ -1567,7 +1570,7 @@ cd -
 pwd
 ```
 
-## dirname
+## 10.5 dirname
 
 获取文件所在目录
 
@@ -1578,7 +1581,7 @@ dirname <file>
 $(dirname $(readlink -f "$0"))
 ```
 
-## dirs
+## 10.6 dirs
 
 显示目录栈，通过命令切换目录并将目录加入目录栈，以及移除目录栈内容，来记住之前的目录。
 
@@ -1593,7 +1596,7 @@ pushd <dir>
 popd
 ```
 
-## touch
+## 10.7 touch
 
 创建空文件，如果已有文件则会更新时间
 
@@ -1601,7 +1604,7 @@ popd
 touch <file>
 ```
 
-## mkdir
+## 10.8 mkdir
 
 创建目录
 
@@ -1613,7 +1616,7 @@ touch <file>
 mkdir <dir>
 ```
 
-## rmdir
+## 10.9 rmdir
 
 删除空目录
 
@@ -1627,7 +1630,7 @@ rmdir <dir>
 
 # 11. 文件
 
-## cp
+## 11.1 cp
 
 复制文件
 
@@ -1643,7 +1646,7 @@ rmdir <dir>
 cp <file1> <file2>
 ```
 
-## install
+## 11.2 install
 
 复制文件和目录，并设置文件属性。
 
@@ -1671,7 +1674,7 @@ install -t <dst> <src>...
 install <option> -d <dir>...
 ```
 
-## mv
+## 11.3 mv
 
 移动文件，重命名。
 
@@ -1683,7 +1686,7 @@ install <option> -d <dir>...
 mv <file1> <file2>
 ```
 
-## rm
+## 11.4 rm
 
 删除文件
 
@@ -1695,7 +1698,7 @@ mv <file1> <file2>
 rm <file>
 ```
 
-## ln
+## 11.5 ln
 
 创建文件链接，默认为硬链接（同文件索引节点）
 
@@ -1709,7 +1712,7 @@ ln <oldfile> <newfile>
 ln -s <oldfile> <newfile>
 ```
 
-## readlink
+## 11.6 readlink
 
 查看软链接的原文件
 
@@ -1721,7 +1724,7 @@ ln -s <oldfile> <newfile>
 readlink <file>
 ```
 
-## wc
+## 11.7 wc
 
 统计文件的行数、单词数、字节数
 
@@ -1735,7 +1738,7 @@ readlink <file>
 wc <file>
 ```
 
-## file
+## 11.8 file
 
 文件类型
 
@@ -1745,7 +1748,7 @@ wc <file>
 file <file>
 ```
 
-## stat
+## 11.9 stat
 
 查看文件状态，包括大小、inode信息、权限、创建更改访问时间。
 
@@ -1753,7 +1756,7 @@ file <file>
 stat <file>
 ```
 
-## find
+## 11.10 find
 
 搜索目录的所有文件。当目录中有大量文件时，ls 统计全部文件可能会很卡和出现大量打开错误，这时候可以使用 find 来替代。
 
@@ -1796,7 +1799,7 @@ find <dir> -size +1G
 find <dir> | wc -l
 ```
 
-## locate
+## 11.11 locate
 
 通过系统索引寻找文件的位置
 
@@ -1804,7 +1807,7 @@ find <dir> | wc -l
 locate <file>
 ```
 
-## updatedb
+## 11.12 updatedb
 
 更新文件位置系统索引
 
@@ -1812,7 +1815,7 @@ locate <file>
 updatedb
 ```
 
-## scp
+## 11.13 scp
 
 在不同机器间复制文件，其中一个是本机器则不用写用户名和IP。
 
@@ -1826,7 +1829,7 @@ updatedb
 scp <user>@<ip>:<file> <user>@<ip>:<file>
 ```
 
-## rsync
+## 11.14 rsync
 
 在不同机器间复制文件，其中一个是本机器则不用写用户名和IP。与 scp 的区别在于 scp 是全量拷贝，而 rsync 默认只拷贝变动的文件。
 
@@ -1836,7 +1839,7 @@ scp <user>@<ip>:<file> <user>@<ip>:<file>
 rsync <user>@<ip>:<file> <user>@<ip>:<file>
 ```
 
-## sz
+## 11.15 sz
 
 从服务器传文件到本地
 
@@ -1850,7 +1853,7 @@ rsync <user>@<ip>:<file> <user>@<ip>:<file>
 sz <file>
 ```
 
-## rz
+## 11.16 rz
 
 从本地传文件到服务器
 
@@ -1862,7 +1865,7 @@ sz <file>
 rz
 ```
 
-## ar
+## 11.17 ar
 
 文件归档
 
@@ -1885,7 +1888,7 @@ ar -d <bak> <file>
 ar cr liba.a a.o
 ```
 
-## tar
+## 11.18 tar
 
 压缩工具
 
@@ -1905,7 +1908,7 @@ tar -cf a.tar a
 tar -xf a.tar
 ```
 
-## zip
+## 11.19 zip
 
 压缩工具
 
@@ -1921,7 +1924,7 @@ tar -xf a.tar
 zip a.zip <file>
 ```
 
-## unzip
+## 11.20 unzip
 
 解压工具
 
@@ -1935,7 +1938,7 @@ zip a.zip <file>
 unzip a.zip
 ```
 
-## gzip
+## 11.21 gzip
 
 压缩工具
 
@@ -1951,7 +1954,7 @@ gzip <file>
 
 # 12. 文本打印
 
-## cat
+## 12.1 cat
 
 查看文件内容并输出
 
@@ -1967,7 +1970,7 @@ gzip <file>
 cat <file>
 ```
 
-## tac
+## 12.2 tac
 
 按行倒序查看文件内容并输出
 
@@ -1975,7 +1978,7 @@ cat <file>
 tac <file>
 ```
 
-## strings
+## 12.3 strings
 
 输出文件的可打印字符，如用于二进制文件，将可打印的内容展示出来。
 
@@ -1983,7 +1986,7 @@ tac <file>
 strings <file>
 ```
 
-## more
+## 12.4 more
 
 每次一屏查看文件，按空格下一屏，按回车下一行，按q退出。
 
@@ -1995,7 +1998,7 @@ strings <file>
 more <file>
 ```
 
-## less
+## 12.5 less
 
 查看文件，可以通过方向键或者jk向前向后看。
 
@@ -2003,7 +2006,7 @@ more <file>
 less <file>
 ```
 
-## head
+## 12.6 head
 
 显示文件开始几行，默认10行。
 
@@ -2013,7 +2016,7 @@ less <file>
 head <file>
 ```
 
-## tail
+## 12.7 tail
 
 显示文件最后几行，默认10行。
 
@@ -2028,7 +2031,7 @@ tail <file>
 tail -f a.log
 ```
 
-## echo
+## 12.8 echo
 
 打印文本
 
@@ -2040,7 +2043,7 @@ tail -f a.log
 echo <text>
 ```
 
-## od
+## 12.9 od
 
 输出文件内容的八进制格式
 
@@ -2052,7 +2055,7 @@ echo <text>
 od <file>
 ```
 
-## jq
+## 12.10 jq
 
 轻量级 JSON 处理器
 
@@ -2098,7 +2101,7 @@ jq 'keys' data.json                   # 所有key排序输出
 
 # 13. 文本处理
 
-## grep
+## 13.1 grep
 
 文件内容匹配
 
@@ -2138,7 +2141,7 @@ jq 'keys' data.json                   # 所有key排序输出
 grep <regex> <file>
 ```
 
-## sed
+## 13.2 sed
 
 文本处理
 
@@ -2174,7 +2177,7 @@ sed '<command>' <file>
 sed 's/aa/bb/g' a.log
 ```
 
-## awk
+## 13.3 awk
 
 文本处理
 
@@ -2216,7 +2219,7 @@ awk -F"-" '{print $2,$3}' a.log
 awk 'NR==FNR{a[$1]=$2}NR>FNR{if(a[$1]!="")print $1,a[$1],$2}' file1 file2
 ```
 
-## cut
+## 13.4 cut
 
 剪切每行字符并输出
 
@@ -2237,7 +2240,7 @@ awk 'NR==FNR{a[$1]=$2}NR>FNR{if(a[$1]!="")print $1,a[$1],$2}' file1 file2
 cut -d '-' -f 2 a.log
 ```
 
-## paste
+## 13.5 paste
 
 水平连接多个文件
 
@@ -2245,7 +2248,7 @@ cut -d '-' -f 2 a.log
 paste <files>
 ```
 
-## split
+## 13.6 split
 
 将文件切割成多个文件
 
@@ -2261,7 +2264,7 @@ split -b 1m <file> <prefix>
 split -l 100 <file> <prefix>
 ```
 
-## sort
+## 13.7 sort
 
 文件每行排序
 
@@ -2277,7 +2280,7 @@ split -l 100 <file> <prefix>
 sort <file>
 ```
 
-## uniq
+## 13.8 uniq
 
 删除连续的重复行
 
@@ -2297,7 +2300,7 @@ cat file1 file2 | sort | uniq
 sort file1 | uniq > f1; sort file2 | uniq > f2; cat f1 f2 | sort | uniq -d
 ```
 
-## diff
+## 13.9 diff
 
 文件比较
 

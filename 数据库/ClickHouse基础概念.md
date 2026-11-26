@@ -289,7 +289,7 @@ ALTER TABLE <tb_name> UPDATE <column>=<value> [,...] WHERE <expr>
 
 ClickHouse 的修改和删除是一种很重的操作，更适用于批量修改和删除，且不支持事务，修改无法回滚，且这是一个异步后台过程，语句被提交会立即返回。
 
-# 5. 查询
+# 4. 查询
 
 ClickHouse 完全使用 SQL 作为查询语言，以 SELECT 查询语句的形式获取数据。
 
@@ -350,7 +350,7 @@ WITH CUBE 基于聚合键的所有组合生成小计信息。
 
 WITH TOTALS 会基于聚合数据对所有数据进行总计，附加在后面。
 
-# 6. 副本
+# 5. 副本
 
 副本是在表级别定义的，只有 ReplicatedMergeTree 表引擎可以使用副本能力，需要登录各个节点并用 CREATE 语句创建该表。
 
@@ -364,7 +364,7 @@ ENGINE = ReplicatedMergeTree(zk_path,replica_name)
 
 副本依赖于 ZooKeeper 的分布式协同能力，每个 ReplicatedMergeTree 表会在 zk_path 路径创建一组监听节点，通过 ZooKeeper 事件监听机制实现各个副本间的协同。
 
-# 7. 分片
+# 6. 分片
 
 ClickHouse 的每个服务节点都是一个 shard（分片），数据分片需要结合 Distributed 表引擎使用。
 
@@ -413,7 +413,7 @@ ENGINE = Distributed(cluster,database,table [,sharding_key])
 
 在收到 SELECT 查询时，会依次查询每个分片的数据，再合并汇总后返回。
 
-# 8. 参考
+# 7. 参考
 
 * [《ClickHouse原理解析与应用实践》](https://book.douban.com/subject/35091211/)
 
