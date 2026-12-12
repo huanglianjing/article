@@ -556,7 +556,31 @@ histogram_quantile(0.9, http_request_duration_seconds_bucket)
 
 更多内置函数可以参考：https://prometheus.io/docs/prometheus/latest/querying/functions/
 
-# 5. 参考
+# 5. 统计误差
+
+Prometheus 本质上是一个基于周期拉取和离散采样的监控系统。它的设计目标是观察趋势和触发告警，而不是精确计数，因此它的统计不是 100% 准确的。对于计费、对账等需要精确计数的场景，应使用日志分析系统或业务数据库。
+
+最常见的是 `increase()` / `rate()` 的外推误差，计数器只会整数递增，`increase()` 却返回 `2.6667`、`1.3333` 这样的小数，偶尔出现显示数量比实际多一次。这是因为 `rate`、`increase`、`delta` 的实现不是简单计算窗口期的差值，而是会做外推（extrapolation）。如下所示，当区间窗口和采样点有时间差时，先算出 s4 - s1 的差值，在根据时间间隔长短做外推估算，因此会出现不准确的值和小数值。
+
+```
+窗口起点                                        窗口终点
+  |----[s1]-------[s2]-------[s3]-------[s4]----|
+   ↑ 空隙A                                 空隙B ↑
+```
+
+区间窗口和查询步长（step）设置不当，会导致没有数据，或者断断续续，如 `rate(x[30s])` 但抓取间隔为 15s。在时间范围拉大后，数据形态变了，尖峰消失了。应当保证区间窗口内至少有 2 个点才能计算 `rate`，区间窗口建议至少为抓取间隔的四倍。
+
+```
+抓取间隔  ≤  step  ≤  区间窗口
+   │           │          │
+   │           │          └─ 窗口 ≥ 4×抓取间隔：保证样本足够
+   │           └─ 窗口 > step：不跳过数据
+   └─ step ≥ 抓取间隔：避免无意义的重复点
+```
+
+`histogram_quantile` 分位数的估算误差，如计算的 P99 延迟与真实值偏差很大，或P99 恰好等于某个 bucket 的边界值。这是因为Histogram 只记录每个桶（bucket）内的计数，不保留原始值。`histogram_quantile` 先找到目标分位所在的桶，再假设样本在桶内均匀分布，进行线性插值。这会产生误差，桶越宽会导致误差越大，如果落入 `+Inf` 桶则会直接返回上一个桶的上界，而实际值可能远大于此。另外当桶的划分与实际数据分布不匹配时，大量请求集中在某个桶里，分桶失去了参考意义。应当根据实际数据分布来设计桶，或者使用 Prometheus 2.40+ 的 Native Histogram，它采用指数桶，精度更高。
+
+# 6. 参考
 
 * [Overview | Prometheus](https://prometheus.io/docs/introduction/overview/)
 * [prometheus-book](https://yunlzheng.gitbook.io/prometheus-book)
